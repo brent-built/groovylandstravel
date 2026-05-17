@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groovy Lands Travel – Travel Planning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #F5F0E8;
+    --sand-dark: #E8E0CC;
+    --ink: #1A1A18;
+    --ink-soft: #3D3D38;
+    --stone: #7A7A72;
+    --teal: #1D7A6B;
+    --teal-light: #E3F2EE;
+    --teal-mid: #5DB09F;
+    --gold: #C9933A;
+    --gold-light: #FAF0DC;
+    --white: #FDFCF9;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--white); color: var(--ink); line-height: 1.6; }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: var(--ink); padding: 0.45rem 3rem;
+    display: flex; align-items: center; justify-content: flex-end; gap: 1.5rem;
+  }
+  .top-bar a {
+    font-size: 0.72rem; color: rgba(255,255,255,0.5); text-decoration: none;
+    letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.35rem;
+    transition: color 0.2s;
+  }
+  .top-bar a:hover { color: var(--teal-mid); }
+  .top-bar .divider { color: rgba(255,255,255,0.15); font-size: 0.6rem; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem; border-bottom: 1px solid var(--sand-dark);
+    background: var(--white); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: var(--serif); font-size: 1.5rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.875rem; font-weight: 500;
+    color: var(--stone); letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: white; border: none; padding: 0.6rem 1.4rem;
+    font-family: var(--sans); font-size: 0.875rem; font-weight: 500; cursor: pointer;
+    letter-spacing: 0.04em; transition: background 0.2s; text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: #145c50; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 520px; overflow: hidden;
+    background: linear-gradient(135deg, #0d3d36 0%, #1D7A6B 50%, #2a9b85 100%);
+    display: flex; align-items: flex-end; padding: 3.5rem 3rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 70% 40%, rgba(255,255,255,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,147,58,0.15) 0%, transparent 50%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.05;
+    background-image: repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 50%);
+    background-size: 24px 24px;
+  }
+  .hero-content { position: relative; max-width: 620px; }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--teal-mid); margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: 3.2rem; line-height: 1.1;
+    color: white; margin-bottom: 1rem; font-weight: 400;
+  }
+  .hero h1 em { font-style: italic; color: #a8d8cf; }
+  .hero p {
+    font-size: 1rem; color: rgba(255,255,255,0.7); max-width: 480px;
+    font-weight: 300; line-height: 1.7; margin-bottom: 1.8rem;
+  }
+  .hero-btn {
+    display: inline-block; background: white; color: var(--teal);
+    padding: 0.85rem 2rem; font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.05em; transition: background 0.2s;
+  }
+  .hero-btn:hover { background: var(--gold-light); }
+
+  /* ── TICKER ── */
+  .ticker-wrap { background: var(--teal); padding: 0.6rem 0; overflow: hidden; }
+  .ticker { display: flex; white-space: nowrap; animation: ticker 30s linear infinite; }
+  .ticker span {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.85); padding: 0 2rem;
+  }
+  .ticker span::after { content: "·"; margin-left: 2rem; color: rgba(255,255,255,0.4); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 5rem 3rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: 2.1rem; color: var(--ink);
+    font-weight: 400; line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-subtitle {
+    color: var(--stone); font-size: 0.95rem; max-width: 520px;
+    font-weight: 300; line-height: 1.8;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px; background: var(--sand-dark); margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--white); padding: 2.2rem 2rem;
+    position: relative; transition: background 0.25s;
+  }
+  .service-card:hover { background: var(--sand); }
+  .service-num {
+    font-family: var(--serif); font-size: 3rem; color: var(--sand-dark);
+    font-weight: 400; line-height: 1; margin-bottom: 1rem; transition: color 0.25s;
+  }
+  .service-card:hover .service-num { color: var(--teal-mid); }
+  .service-card h3 {
+    font-family: var(--serif); font-size: 1.25rem; color: var(--ink);
+    font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .service-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--teal-light); color: var(--teal);
+    padding: 0.25rem 0.6rem; margin-bottom: 0.8rem;
+  }
+  .service-card p { font-size: 0.875rem; color: var(--stone); line-height: 1.75; font-weight: 300; }
+  .service-addons { background: var(--sand); padding: 2.2rem 2rem; }
+  .service-addons h3 {
+    font-family: var(--serif); font-size: 1.25rem; color: var(--ink);
+    font-weight: 400; margin-bottom: 1rem;
+  }
+  .addon-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .addon-list li {
+    font-size: 0.875rem; color: var(--stone);
+    display: flex; align-items: baseline; gap: 0.5rem; font-weight: 300;
+  }
+  .addon-list li::before { content: "→"; color: var(--gold); font-size: 0.75rem; flex-shrink: 0; }
+
+  /* ── WHY US ── */
+  .why { background: var(--ink); }
+  .why .section-label { color: var(--teal-mid); }
+  .why .section-title { color: white; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; margin-top: 3rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .why-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .why-item:last-child { border-right: none; }
+  .why-icon {
+    width: 42px; height: 42px;
+    background: rgba(29,122,107,0.25);
+    border: 1px solid rgba(93,176,159,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem; font-size: 1.2rem; color: var(--teal-mid);
+  }
+  .why-item h3 {
+    font-family: var(--serif); font-size: 1.1rem; color: white;
+    font-weight: 400; margin-bottom: 0.6rem;
+  }
+  .why-item p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 300; }
+
+  /* ── PROCESS ── */
+  .process { background: var(--sand); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .step { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .step-num {
+    font-family: var(--serif); font-size: 2.5rem; color: var(--gold);
+    font-weight: 400; line-height: 1; min-width: 2rem; flex-shrink: 0;
+  }
+  .step-body h4 { font-size: 0.875rem; font-weight: 500; color: var(--ink); margin-bottom: 0.35rem; }
+  .step-body p { font-size: 0.8rem; color: var(--stone); line-height: 1.7; font-weight: 300; }
+
+  /* ── FAQ ── */
+  .faq { background: var(--white); }
+  .faq-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; margin-top: 3rem;
+    border: 1px solid var(--sand-dark);
+  }
+  .faq-item {
+    padding: 1.8rem 2rem;
+    border-right: 1px solid var(--sand-dark);
+    border-bottom: 1px solid var(--sand-dark);
+  }
+  .faq-item:nth-child(even) { border-right: none; }
+  .faq-item:nth-last-child(-n+2) { border-bottom: none; }
+  .faq-item h4 {
+    font-family: var(--serif); font-size: 0.95rem; color: var(--ink);
+    font-weight: 400; margin-bottom: 0.6rem; line-height: 1.4;
+  }
+  .faq-item p { font-size: 0.825rem; color: var(--stone); line-height: 1.75; font-weight: 300; }
+
+  /* ── DESTINATIONS ── */
+  .destinations { background: var(--white); padding-top: 0; }
+  .dest-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem; margin-top: 2rem;
+  }
+  .dest-card {
+    aspect-ratio: 3/4; background: var(--sand);
+    display: flex; align-items: flex-end; padding: 1.2rem;
+    position: relative; overflow: hidden; cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .dest-card:hover { transform: scale(1.02); }
+  .dest-card-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,61,54,0.85) 0%, transparent 60%);
+    z-index: 1;
+  }
+  .dest-card-img {
+    position: absolute; inset: 0; z-index: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; opacity: 0.15;
+  }
+  .dest-name {
+    position: relative; z-index: 2;
+    font-family: var(--serif); font-size: 1.1rem; color: white;
+    font-weight: 400; font-style: italic;
+  }
+  .dest-region {
+    position: relative; z-index: 2;
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 0.15rem;
+  }
+
+  /* ── CTA FOOTER ── */
+  .cta-footer {
+    background: var(--teal); padding: 4rem 3rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  }
+  .cta-footer h2 {
+    font-family: var(--serif); font-size: 2rem;
+    color: white; font-weight: 400;
+  }
+  .cta-footer p { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 0.5rem; font-weight: 300; }
+  .cta-btn {
+    background: white; color: var(--teal); border: none; padding: 0.9rem 2.2rem;
+    font-family: var(--sans); font-size: 0.875rem; font-weight: 500; cursor: pointer;
+    letter-spacing: 0.05em; white-space: nowrap; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .cta-btn:hover { background: var(--gold-light); }
+
+  /* ── NEWSLETTER ── */
+  .newsletter { background: var(--sand); padding: 3rem; text-align: center; }
+  .newsletter h3 { font-family: var(--serif); font-size: 1.4rem; color: var(--ink); font-weight: 400; margin-bottom: 0.4rem; }
+  .newsletter p { font-size: 0.875rem; color: var(--stone); margin-bottom: 1.2rem; font-weight: 300; }
+  .newsletter-form { display: flex; gap: 0; max-width: 420px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--sand-dark);
+    border-right: none; font-family: var(--sans); font-size: 0.875rem;
+    background: var(--white); color: var(--ink); outline: none;
+  }
+  .newsletter-form input::placeholder { color: var(--stone); }
+  .newsletter-form button {
+    background: var(--teal); color: white; border: none; padding: 0.75rem 1.4rem;
+    font-family: var(--sans); font-size: 0.875rem; font-weight: 500; cursor: pointer;
+    transition: background 0.2s; letter-spacing: 0.04em;
+  }
+  .newsletter-form button:hover { background: #145c50; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 3rem;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem;
+  }
+  .footer-brand .logo { font-size: 1.2rem; display: block; margin-bottom: 0.6rem; color: rgba(255,255,255,0.8); }
+  .footer-brand p { font-size: 0.8rem; color: rgba(255,255,255,0.35); line-height: 1.7; font-weight: 300; }
+  .footer-col h5 {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col ul a { font-size: 0.825rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; font-weight: 300; }
+  .footer-col ul a:hover { color: var(--teal-mid); }
+  .footer-bottom {
+    background: var(--ink); padding: 1.2rem 3rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.7rem; color: rgba(255,255,255,0.25); }
+  .social-links { display: flex; gap: 1rem; }
+  .social-links a { font-size: 0.7rem; color: rgba(255,255,255,0.3); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .social-links a:hover { color: var(--teal-mid); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1.2rem; }
+    .hero { padding: 2rem 1.2rem; min-height: 400px; }
+    .hero h1 { font-size: 2rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .why-item:last-child { border-bottom: none; }
+    .process-steps { grid-template-columns: 1fr; gap: 1.5rem; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .faq-item { border-right: none; }
+    .faq-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--sand-dark); }
+    .faq-item:last-child { border-bottom: none; }
+    .dest-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-footer { flex-direction: column; align-items: flex-start; padding: 2.5rem 1.2rem; }
+    .newsletter { padding: 2.5rem 1.2rem; }
+    footer { grid-template-columns: 1fr; padding: 2rem 1.2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; padding: 1rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="mailto:hello@groovylandstravel.com">✉ hello@groovylandstravel.com</a>
+  <span class="divider">|</span>
+  <a href="https://instagram.com/groovylandstravel" target="_blank">Instagram</a>
+  <a href="https://facebook.com/groovylandstravel" target="_blank">Facebook</a>
+  <a href="https://tiktok.com/@groovylandstravel" target="_blank">TikTok</a>
+  <a href="https://pinterest.com/groovylandstravel" target="_blank">Pinterest</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="home.html" class="logo">Groovy <span>Lands Travel</span></a>
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="index.html" class="active">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Plan My Trip</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Travel Planning Services</p>
+    <h1>Let us craft your <em>perfect</em> journey</h1>
+    <p>From a weekend escape to a once-in-a-lifetime expedition — we handle every detail so you can focus on the experience.</p>
+    <a href="#contact" class="hero-btn">Start Planning →</a>
+  </div>
+</section>
+
+<!-- DESTINATIONS TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span>Rome</span><span>Barbados</span><span>Lisbon</span><span>Turks & Caicos</span>
+    <span>Kyoto</span><span>Santorini</span><span>Maldives</span><span>Patagonia</span>
+    <span>Marrakech</span><span>Amalfi Coast</span><span>Bali</span><span>New Zealand</span>
+    <span>Hawaii</span><span>Cancún</span><span>Nashville</span><span>New York City</span>
+    <!-- Duplicate for seamless loop -->
+    <span>Rome</span><span>Barbados</span><span>Lisbon</span><span>Turks & Caicos</span>
+    <span>Kyoto</span><span>Santorini</span><span>Maldives</span><span>Patagonia</span>
+    <span>Marrakech</span><span>Amalfi Coast</span><span>Bali</span><span>New Zealand</span>
+    <span>Hawaii</span><span>Cancún</span><span>Nashville</span><span>New York City</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">Our Planning Services</h2>
+  <p class="section-subtitle">Choose the level of support that fits your trip. Every booking comes with our personal attention and preferred-partner perks.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-tag">Complimentary</span>
+      <h3>Essential Planning</h3>
+      <p>Our core booking service at no planning fee. We provide 2–3 personalized accommodation recommendations within your budget, guide your flight selection, handle all bookings, and apply partner perks where available. Group room blocks included.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-tag">From $100 / day</span>
+      <h3>Deluxe Planning</h3>
+      <p>Our full custom itinerary service. Includes everything in Essential Planning plus curated day-by-day itinerary creation, transportation, activities, dining recommendations, a pre-departure call, and in-travel emergency support.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-tag">Custom Pricing</span>
+      <h3>Group Travel</h3>
+      <p>Corporate retreats, wedding room blocks, bachelorette trips, milestone birthday getaways — group travel is our specialty. Every group trip is unique; reach out to discuss how we can best support your vision.</p>
+    </div>
+    <div class="service-addons">
+      <h3>À La Carte Add-Ons</h3>
+      <ul class="addon-list">
+        <li>Airfare Booking — $50 ticketing fee per person</li>
+        <li>Destination Selection — $150 per additional destination compared</li>
+        <li>Trip Consulting — $100/hr for self-planners seeking expert guidance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <p class="section-label">Why Book With Us</p>
+  <h2 class="section-title">The Groovy Lands Difference</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">✦</div>
+      <h3>Exclusive Perks</h3>
+      <p>Access complimentary upgrades, free breakfast, and late checkout through our preferred hotel and resort partners — perks you simply can't get by booking direct.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">◈</div>
+      <h3>Time Saved</h3>
+      <p>We handle the price comparisons, review reading, and logistics so you don't have to. Hours of research distilled into a perfectly tailored proposal.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">◎</div>
+      <h3>Industry Expertise</h3>
+      <p>Backed by a global travel network and years of hands-on experience, we bring insider knowledge that transforms a good trip into an extraordinary one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <p class="section-label">How It Works</p>
+  <h2 class="section-title">From Inquiry to Bon Voyage</h2>
+  <p class="section-subtitle">A clear, collaborative process designed to make planning as enjoyable as the trip itself.</p>
+
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Inquiry</h4>
+        <p>Complete our short inquiry form with your destination ideas, travel dates, group size, and any must-haves. We'll respond within 24 hours.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Consultation</h4>
+        <p>We'll discuss which planning tier fits your trip and gather the details we need. Once the applicable fee is settled, we begin building your proposal.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Proposal</h4>
+        <p>We craft a customized proposal combining your preferences with our expertise. 100% adjustable — we refine until it perfectly matches your vision.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Approval</h4>
+        <p>Once you're happy with every detail, you approve the selections. Pricing and availability lock in once reservations are formally confirmed.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Booking</h4>
+        <p>We confirm all reservations with suppliers and deliver a clean link with your confirmations, receipts, and travel documents — all in one place.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Bon Voyage</h4>
+        <p>A pre-departure check-in ensures you're fully prepared. Then we send you off — and stay reachable throughout your journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <p class="section-label">Where We've Sent Clients</p>
+  <h2 class="section-title">Recent Destinations</h2>
+  <div class="dest-grid">
+    <div class="dest-card" style="background: #1a3a2e;">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-img">🌿</div>
+      <div>
+        <div class="dest-name">Bali</div>
+        <div class="dest-region">Southeast Asia</div>
+      </div>
+    </div>
+    <div class="dest-card" style="background: #1a2a3a;">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-img">🏛️</div>
+      <div>
+        <div class="dest-name">Rome</div>
+        <div class="dest-region">Southern Europe</div>
+      </div>
+    </div>
+    <div class="dest-card" style="background: #2a1a1a;">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-img">🏖️</div>
+      <div>
+        <div class="dest-name">Turks & Caicos</div>
+        <div class="dest-region">Caribbean</div>
+      </div>
+    </div>
+    <div class="dest-card" style="background: #1a2a1a;">
+      <div class="dest-card-bg"></div>
+      <div class="dest-card-img">🌺</div>
+      <div>
+        <div class="dest-name">Hawaii</div>
+        <div class="dest-region">Pacific Islands</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <p class="section-label">Common Questions</p>
+  <h2 class="section-title">FAQs</h2>
+
+  <div class="faq-grid">
+    <div class="faq-item">
+      <h4>Why do you charge planning fees?</h4>
+      <p>A planning fee lets us dedicate real time and attention to building a personalized itinerary. Our goal is to save you time, reduce stress, and deliver a seamless trip — the fee scales with the complexity of what you're planning.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Will I get better rates than booking myself?</h4>
+      <p>We often have access to negotiated rates through our partners. But the bigger value is the hours we save you and the inside knowledge that helps you avoid costly mistakes or disappointing choices.</p>
+    </div>
+    <div class="faq-item">
+      <h4>I love planning — can we still work together?</h4>
+      <p>Absolutely. Our services are collaborative. If you love the research and anticipation, we can step in precisely where you want help — whether that's just booking logistics or reviewing your existing plan.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Do you book Airbnbs?</h4>
+      <p>We don't work with Airbnb, as we can't stand behind individually owned properties. We work with vetted partners to find apartments, villas, and boutique hotels that meet your needs with guaranteed quality.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FOOTER BAND -->
+<div class="cta-footer" id="contact">
+  <div>
+    <h2>Ready to start planning?</h2>
+    <p>Tell us where you want to go — we'll take care of the rest.</p>
+  </div>
+  <a href="mailto:hello@groovylandstravel.com" class="cta-btn">Submit an Inquiry →</a>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h3>Stay Inspired</h3>
+  <p>Monthly travel deals, destination guides, and insider tips — straight to your inbox.</p>
+  <form class="newsletter-form" onsubmit="return false;">
+    <input type="email" placeholder="Your email address">
+    <button type="submit">Subscribe</button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="logo" style="font-family:'Playfair Display',serif; color:rgba(255,255,255,0.8);">Groovy Lands Travel</a>
+    <p>Elevating your travel experience through personalized planning, expert guidance, and exclusive partner perks.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Services</h5>
+    <ul>
+      <li><a href="#services">Essential Planning</a></li>
+      <li><a href="#services">Deluxe Planning</a></li>
+      <li><a href="#services">Group Travel</a></li>
+      <li><a href="#services">À La Carte Add-Ons</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Connect</h5>
+    <ul>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">Pinterest</a></li>
+      <li><a href="mailto:hello@groovylandstravel.com">hello@groovylandstravel.com</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Groovy Lands Travel All rights reserved.</p>
+  <div class="social-links">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">TikTok</a>
+  </div>
+</div>
+
+</body>
+</html>

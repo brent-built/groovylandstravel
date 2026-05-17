@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About – Groovy Lands Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sand: #F5F0E8; --sand-dark: #E8E0CC; --ink: #1A1A18;
+    --stone: #7A7A72; --teal: #1D7A6B; --teal-light: #E3F2EE;
+    --teal-mid: #5DB09F; --gold: #C9933A; --gold-light: #FAF0DC;
+    --white: #FDFCF9;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--white); color: var(--ink); line-height: 1.6; }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: var(--ink); padding: 0.45rem 3rem;
+    display: flex; align-items: center; justify-content: flex-end; gap: 1.5rem;
+  }
+  .top-bar a {
+    font-size: 0.72rem; color: rgba(255,255,255,0.5); text-decoration: none;
+    letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.35rem;
+    transition: color 0.2s;
+  }
+  .top-bar a:hover { color: var(--teal-mid); }
+  .top-bar .divider { color: rgba(255,255,255,0.15); font-size: 0.6rem; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem; border-bottom: 1px solid var(--sand-dark);
+    background: var(--white); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: var(--serif); font-size: 1.5rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.8rem; font-weight: 500;
+    color: var(--stone); letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: white; border: none; padding: 0.6rem 1.4rem;
+    font-family: var(--sans); font-size: 0.8rem; font-weight: 500; cursor: pointer;
+    letter-spacing: 0.04em; transition: background 0.2s; text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { background: #145c50; }
+
+  /* ── PAGE HERO ── */
+  .page-hero {
+    background: var(--sand); padding: 5rem 3rem 4rem;
+    border-bottom: 1px solid var(--sand-dark);
+  }
+  .page-hero-inner { max-width: 640px; }
+  .page-eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem; }
+  .page-hero h1 { font-family: var(--serif); font-size: 3rem; color: var(--ink); font-weight: 400; line-height: 1.1; margin-bottom: 1.2rem; }
+  .page-hero h1 em { font-style: italic; color: var(--teal); }
+  .page-hero p { font-size: 1rem; color: var(--stone); font-weight: 300; line-height: 1.8; max-width: 520px; }
+
+  /* ── STORY ── */
+  .story { padding: 5rem 3rem; }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .story-visual {
+    background: linear-gradient(135deg, #0d3d36, #1D7A6B);
+    aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .story-visual-pattern {
+    position: absolute; inset: 0; opacity: 0.05;
+    background-image: repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .story-visual-content { position: relative; text-align: center; padding: 2rem; }
+  .story-visual-emoji { font-size: 5rem; opacity: 0.6; display: block; margin-bottom: 1rem; }
+  .story-visual-quote {
+    font-family: var(--serif); font-size: 1.2rem; color: rgba(255,255,255,0.8);
+    font-style: italic; line-height: 1.5;
+  }
+  .story-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem; }
+  .story h2 { font-family: var(--serif); font-size: 2rem; color: var(--ink); font-weight: 400; line-height: 1.2; margin-bottom: 1.4rem; }
+  .story p { font-size: 0.925rem; color: var(--stone); line-height: 1.85; font-weight: 300; margin-bottom: 1rem; }
+  .story p:last-of-type { margin-bottom: 0; }
+
+  /* ── VALUES ── */
+  .values { background: var(--sand); padding: 5rem 3rem; }
+  .section-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
+  .section-title { font-family: var(--serif); font-size: 2.1rem; color: var(--ink); font-weight: 400; line-height: 1.2; margin-bottom: 1rem; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .value-card { background: var(--white); padding: 2rem 1.8rem; border: 1px solid var(--sand-dark); }
+  .value-num { font-family: var(--serif); font-size: 2rem; color: var(--gold); font-weight: 400; line-height: 1; margin-bottom: 1rem; }
+  .value-card h3 { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); font-weight: 400; margin-bottom: 0.5rem; }
+  .value-card p { font-size: 0.85rem; color: var(--stone); line-height: 1.75; font-weight: 300; }
+
+  /* ── MEET THE PLANNER ── */
+  .planner { padding: 5rem 3rem; background: var(--white); }
+  .planner-inner { display: grid; grid-template-columns: 280px 1fr; gap: 4rem; align-items: start; }
+  .planner-portrait {
+    background: linear-gradient(160deg, #1a3a2e, #0d3d36);
+    aspect-ratio: 3/4; display: flex; align-items: flex-end; padding: 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .planner-portrait-bg { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,61,54,0.7) 0%, transparent 50%); }
+  .planner-portrait-emoji { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); font-size: 6rem; opacity: 0.25; }
+  .planner-portrait-name { position: relative; z-index: 1; }
+  .planner-portrait-name strong { font-family: var(--serif); font-size: 1.1rem; color: white; font-weight: 400; display: block; }
+  .planner-portrait-name span { font-size: 0.7rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; }
+  .planner-content {}
+  .planner-content .section-label { margin-bottom: 0.6rem; }
+  .planner-content h2 { font-family: var(--serif); font-size: 2rem; color: var(--ink); font-weight: 400; line-height: 1.2; margin-bottom: 1.4rem; }
+  .planner-content p { font-size: 0.925rem; color: var(--stone); line-height: 1.85; font-weight: 300; margin-bottom: 1rem; }
+  .planner-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--sand-dark); }
+  .p-stat-num { font-family: var(--serif); font-size: 1.8rem; color: var(--teal); font-weight: 400; line-height: 1; }
+  .p-stat-label { font-size: 0.72rem; color: var(--stone); font-weight: 300; margin-top: 0.25rem; letter-spacing: 0.04em; }
+
+  /* ── PARTNERS ── */
+  .partners { background: var(--sand); padding: 3.5rem 3rem; text-align: center; }
+  .partners-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); margin-bottom: 2rem; }
+  .partner-logos { display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+  .partner-logo { font-family: var(--serif); font-size: 1rem; color: var(--stone); opacity: 0.5; font-style: italic; letter-spacing: 0.02em; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--teal); padding: 4rem 3rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  }
+  .cta-band h2 { font-family: var(--serif); font-size: 2rem; color: white; font-weight: 400; }
+  .cta-band p { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-top: 0.4rem; font-weight: 300; }
+  .btn-white {
+    background: white; color: var(--teal); padding: 0.9rem 2.2rem;
+    font-size: 0.875rem; font-weight: 500; text-decoration: none;
+    letter-spacing: 0.04em; white-space: nowrap; transition: background 0.2s; display: inline-block;
+  }
+  .btn-white:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--ink); padding: 3rem; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
+  .footer-brand .logo-f { font-family: var(--serif); font-size: 1.2rem; color: rgba(255,255,255,0.8); display: block; margin-bottom: 0.8rem; text-decoration: none; }
+  .footer-brand p { font-size: 0.8rem; color: rgba(255,255,255,0.35); line-height: 1.7; font-weight: 300; margin-bottom: 1rem; }
+  .footer-social { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .footer-social a { font-size: 0.65rem; color: rgba(255,255,255,0.35); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.12); padding: 0.3rem 0.6rem; transition: all 0.2s; }
+  .footer-social a:hover { color: var(--teal-mid); border-color: var(--teal-mid); }
+  .footer-col h5 { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col ul a { font-size: 0.82rem; color: rgba(255,255,255,0.5); text-decoration: none; font-weight: 300; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--teal-mid); }
+  .footer-bottom {
+    background: var(--ink); padding: 1.2rem 3rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.7rem; color: rgba(255,255,255,0.2); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .top-bar { padding: 0.4rem 1.2rem; }
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    .page-hero { padding: 3rem 1.2rem; }
+    .page-hero h1 { font-size: 2rem; }
+    .story { padding: 3rem 1.2rem; }
+    .story-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .values { padding: 3rem 1.2rem; }
+    .values-grid { grid-template-columns: 1fr; }
+    .planner { padding: 3rem 1.2rem; }
+    .planner-inner { grid-template-columns: 1fr; }
+    .planner-portrait { aspect-ratio: 3/2; }
+    .partners { padding: 2.5rem 1.2rem; }
+    .cta-band { flex-direction: column; align-items: flex-start; padding: 2.5rem 1.2rem; }
+    footer { grid-template-columns: 1fr; padding: 2rem 1.2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.75rem; padding: 1rem 1.2rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="mailto:hello@groovylandstravel.com">✉ hello@groovylandstravel.com</a>
+  <span class="divider">|</span>
+  <a href="https://instagram.com/groovylandstravel" target="_blank">Instagram</a>
+  <a href="https://facebook.com/groovylandstravel" target="_blank">Facebook</a>
+  <a href="https://tiktok.com/@groovylandstravel" target="_blank">TikTok</a>
+  <a href="https://pinterest.com/groovylandstravel" target="_blank">Pinterest</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="home.html" class="logo">Groovy <span>Lands Travel</span></a>
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="index.html">Services</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="index.html#destinations">Destinations</a></li>
+    <li><a href="index.html#faq">FAQ</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-cta">Plan My Trip</a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-eyebrow">Our Story</p>
+    <h1>Travel is personal.<em>We treat it that way.</em></h1>
+    <p>Groovy Lands Travel was founded on one belief — that a well-planned trip changes you. We're here to make sure every journey is as extraordinary as you imagined.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story">
+  <div class="story-grid">
+    <div class="story-visual">
+      <div class="story-visual-pattern"></div>
+      <div class="story-visual-content">
+        <span class="story-visual-emoji">✈️</span>
+        <div class="story-visual-quote">"The world is too beautiful to experience halfway."</div>
+      </div>
+    </div>
+    <div>
+      <p class="story-label">How We Started</p>
+      <h2>Born from a passion for travel done right</h2>
+      <p>Groovy Lands Travel started after one too many disappointing travel experiences — overpriced hotels that didn't match their photos, missed connections from poor itinerary planning, and hours lost to research with no clear answers.</p>
+      <p>We built the agency we wished existed: one that combines genuine industry connections with the kind of personal attention a close friend with expert knowledge would give you. Not a booking algorithm. Not a call center. A real travel partner who cares how your trip turns out.</p>
+      <p>Since 2019, we've planned over 200 trips to more than 40 destinations — from solo sabbaticals to 30-person group adventures — and we're just getting started.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <p class="section-label">What We Stand For</p>
+  <h2 class="section-title">Our Values</h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-num">01</div>
+      <h3>Honesty Over Hype</h3>
+      <p>We recommend what's right for you, not what pays the highest commission. You'll always know the pros and cons of every option we present.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">02</div>
+      <h3>Details Matter</h3>
+      <p>The difference between a good trip and an exceptional one is often small: a room facing the right direction, a restaurant that requires advance booking, a transfer that actually meets your flight.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">03</div>
+      <h3>Collaboration Always</h3>
+      <p>Your trip, your vision. We bring expertise; you bring what matters to you. Every itinerary is a conversation, not a template we slot you into.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEET THE PLANNER -->
+<section class="planner">
+  <div class="planner-inner">
+    <div class="planner-portrait">
+      <div class="planner-portrait-bg"></div>
+      <div class="planner-portrait-emoji">🌍</div>
+      <div class="planner-portrait-name">
+        <strong>Alex Rivera</strong>
+        <span>Lead Travel Planner</span>
+      </div>
+    </div>
+    <div class="planner-content">
+      <p class="section-label">Meet Your Planner</p>
+      <h2>Hi, I'm Morgan — and I've been exactly where you are.</h2>
+      <p>I spent years planning my own travel the hard way: hours of research, second-guessing every booking, and arriving somewhere beautiful only to realize I'd missed the best parts. So I became obsessed with doing it better.</p>
+      <p>After working with a major hotel group and completing certification through a global travel consortium, I launched Groovy Lands Travel to bring that insider access to everyday travelers. I've personally visited 34 countries and use that experience in every recommendation I make.</p>
+      <p>When I'm not planning trips, I'm usually writing up destination guides, testing new restaurants that clients might love, or plotting my next adventure. Travel isn't just my work — it's genuinely how I see the world.</p>
+      <div class="planner-stats">
+        <div><div class="p-stat-num">34</div><div class="p-stat-label">Countries visited</div></div>
+        <div><div class="p-stat-num">7+</div><div class="p-stat-label">Years in travel industry</div></div>
+        <div><div class="p-stat-num">200+</div><div class="p-stat-label">Trips planned</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <p class="partners-label">Trusted Partner Network</p>
+  <div class="partner-logos">
+    <span class="partner-logo">Four Seasons</span>
+    <span class="partner-logo">Marriott Bonvoy</span>
+    <span class="partner-logo">Hyatt</span>
+    <span class="partner-logo">Virtuoso</span>
+    <span class="partner-logo">Rosewood Hotels</span>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div>
+    <h2>Let's plan your next adventure.</h2>
+    <p>Reach out and tell us where you want to go — we'll take it from there.</p>
+  </div>
+  <a href="index.html#contact" class="btn-white">Submit an Inquiry →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="home.html" class="logo-f">Groovy Lands Travel</a>
+    <p>Elevating your travel experience through personalized planning, expert guidance, and exclusive partner perks since 2020.</p>
+    <div class="footer-social">
+      <a href="https://instagram.com/groovylandstravel" target="_blank">Instagram</a>
+      <a href="https://facebook.com/groovylandstravel" target="_blank">Facebook</a>
+      <a href="https://tiktok.com/@groovylandstravel" target="_blank">TikTok</a>
+      <a href="https://pinterest.com/groovylandstravel" target="_blank">Pinterest</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h5>Services</h5>
+    <ul>
+      <li><a href="index.html#services">Essential Planning</a></li>
+      <li><a href="index.html#services">Deluxe Planning</a></li>
+      <li><a href="index.html#services">Group Travel</a></li>
+      <li><a href="index.html#services">À La Carte Add-Ons</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Company</h5>
+    <ul>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="index.html#destinations">Destinations</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Contact</h5>
+    <ul>
+      <li><a href="mailto:hello@groovylandstravel.com">hello@groovylandstravel.com</a></li>
+      <li><a href="index.html#contact">Plan My Trip</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Groovy Lands Travel All rights reserved.</p>
+  <p>hello@groovylandstravel.com · @groovylandstravel</p>
+</div>
+
+</body>
+</html>
